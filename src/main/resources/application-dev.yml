@@ -4,6 +4,7 @@
 spring:
   # ── MySQL ──────────────────────────────────────────────────────────────────
   datasource:
+    # useSSL=false is intentional for local development; enable SSL for any shared or remote MySQL instance
     url: jdbc:mysql://localhost:3306/CyberClinic?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
@@ -23,7 +24,7 @@ spring:
   # ── Spring AI / OpenAI ─────────────────────────────────────────────────────
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY:your-dev-openai-api-key}
+      api-key: ${OPENAI_API_KEY}
       chat:
         options:
           model: gpt-4o-mini
