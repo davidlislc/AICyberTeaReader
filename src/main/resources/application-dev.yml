@@ -1,0 +1,39 @@
+# ── Dev Profile ───────────────────────────────────────────────────────────────
+# Activate with: --spring.profiles.active=dev  (or set SPRING_PROFILES_ACTIVE=dev)
+
+spring:
+  # ── MySQL ──────────────────────────────────────────────────────────────────
+  datasource:
+    url: jdbc:mysql://localhost:3306/CyberClinic?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ── Kafka ──────────────────────────────────────────────────────────────────
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+  # ── Spring AI / OpenAI ─────────────────────────────────────────────────────
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-dev-openai-api-key}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.5
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.davidlislc.aicyberteareader: DEBUG
+    org.springframework.kafka: INFO
+    org.springframework.ai: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
