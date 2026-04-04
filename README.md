@@ -41,6 +41,33 @@ Start those projects first, then proceed with the steps below.
 ./mvnw spring-boot:run
 ```
 
+### Running with a Spring Profile
+
+The application ships with two profiles — `dev` (default) and `prod`.  
+Pass the desired profile via the `-Dspring-boot.run.profiles` flag:
+
+**Development profile** (verbose SQL logging, `gpt-4o-mini`, env-var defaults for local use):
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+**Production profile** (connection pooling, strict env-vars required, `gpt-4o`):
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=prod
+```
+
+Alternatively, set the `SPRING_PROFILES_ACTIVE` environment variable instead:
+```bash
+SPRING_PROFILES_ACTIVE=prod ./mvnw spring-boot:run
+```
+
+| Profile | `ddl-auto` | OpenAI model | Log level |
+|---------|-----------|--------------|-----------|
+| `dev`   | `update`  | `gpt-4o-mini` | DEBUG    |
+| `prod`  | `validate`| `gpt-4o`      | WARN     |
+
+> **Note:** The `prod` profile requires `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `KAFKA_BOOTSTRAP_SERVERS`, and `OPENAI_API_KEY` to be set as environment variables — no defaults are provided.
+
 ## Test
 
 ```bash
